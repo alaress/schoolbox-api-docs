@@ -6,17 +6,16 @@ properties:
   enabled:
     type: boolean
     description: |
-      Legacy compatibility field. True means archivedAt is null, regardless of disabledAt.
+      Legacy compatibility field. True unless accountStatus is archived.
       This is not a login eligibility flag: disabled, archived or deleted users cannot log in.
-      Remove enabled when copying a GET response into a write request; retain disabledAt and archivedAt.
   isDisabled:
     type: boolean
     readOnly: true
-    description: True when disabledAt is set. Rejected in write requests; use disabledAt instead.
+    description: True only when accountStatus is disabled. Rejected in write requests; use accountStatus instead.
   isArchived:
     type: boolean
     readOnly: true
-    description: True when archivedAt is set. Rejected in write requests; use archivedAt instead.
+    description: True only when accountStatus is archived. Rejected in write requests; use accountStatus instead.
   id:
     $ref: ./id.yaml
   
