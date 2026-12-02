@@ -1,8 +1,9 @@
 description: |
   Account Status is optional and accepts enabled, disabled or archived. Omission preserves status,
   including on PUT; new users default to enabled. Null and unsupported values are rejected.
-  Explicit accountStatus takes precedence over legacy enabled.
-  Do not send the read-only isDisabled or isArchived flags.
+  When both accountStatus and legacy enabled are supplied, they must agree with the response
+  representation: enabled=true is consistent with enabled or disabled; enabled=false with archived.
+  Conflicting values return 422. Consistent values use accountStatus, preserving GET-to-PUT status.
   For example, {"accountStatus": "disabled"} prevents login while retaining normal search visibility;
   {"accountStatus": "enabled"} restores the enabled state.
 allOf:

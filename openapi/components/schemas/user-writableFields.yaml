@@ -13,7 +13,9 @@ properties:
     description: |
       Legacy compatibility field; still supported. Prefer accountStatus for new integrations.
       True, 1 or "1" maps to enabled. False, 0 or "0" maps to archived.
-      Omission preserves status. Explicit accountStatus takes precedence when both fields are supplied.
+      Sending true alone re-enables a disabled account, even though that account already reads enabled=true.
+      Omission preserves status. When accountStatus is also supplied, true agrees with enabled or disabled,
+      and false agrees with archived. Conflicting values return 422; consistent values use accountStatus.
   campus:
     type: array
     minItems: 1

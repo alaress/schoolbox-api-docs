@@ -6,16 +6,9 @@ properties:
   enabled:
     type: boolean
     description: |
-      Legacy compatibility field. True unless accountStatus is archived.
+      Legacy compatibility field. True for enabled or disabled accounts; false for archived accounts.
+      On write, enabled=true alone changes the status to enabled, including for a disabled account.
       This is not a login eligibility flag: disabled, archived or deleted users cannot log in.
-  isDisabled:
-    type: boolean
-    readOnly: true
-    description: True only when accountStatus is disabled. Rejected in write requests; use accountStatus instead.
-  isArchived:
-    type: boolean
-    readOnly: true
-    description: True only when accountStatus is archived. Rejected in write requests; use accountStatus instead.
   id:
     $ref: ./id.yaml
   
