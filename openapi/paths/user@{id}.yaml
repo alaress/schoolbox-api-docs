@@ -3,7 +3,7 @@ get:
   tags: [user]
   summary: Get a user
   description: |
-    Returns all the information about a specific user. Before using the result in a write request, remove enabled, isDisabled and isArchived, and retain disabledAt and archivedAt to preserve both states. This endpoint may only be used by the current user or superusers.
+    Returns all the information about a specific user. The response always includes accountStatus. Retain it when writing the returned user to preserve status. This endpoint may only be used by the current user or superusers.
 
     This endpoint requires one of the following scopes when authorized using a
     bearer token:
@@ -28,7 +28,7 @@ put:
   description: |
     Send PUT to `https://<your-schoolbox-host>/api/user/{id}`, replacing the host and user ID.
 
-    This allows a user to be updated by passing in a user object. When using this endpoint you must provide the entire user, we recommend you get the user first via the "get a user" endpoint. Remove enabled, isDisabled and isArchived, and retain disabledAt and archivedAt before sending. Use enabled only when deliberately changing both states. Omitted deprovision timestamps preserve their existing values, including on PUT. This endpoint may only be used by superusers.
+    This allows a user to be updated by passing in a user object. When using this endpoint you must provide the entire user, we recommend you get the user first via the "get a user" endpoint. Retain accountStatus when sending the returned user. If enabled is also supplied, it must agree: true with enabled or disabled, false with archived. Conflicting values return 422. Omitted status preserves its existing value, including on PUT. This endpoint may only be used by superusers.
 
     This endpoint requires the following scope when authorized using a bearer
     token:
