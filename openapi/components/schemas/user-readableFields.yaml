@@ -129,9 +129,9 @@ properties:
               type: boolean
               readOnly: true
               description: |
-                Whether this linked account is eligible to authenticate. False
-                for disabled, archived or deleted accounts. Eligibility can change
-                after this response; the server checks it again when switching.
+                False when the linked account's `accountStatus` is not `enabled`,
+                or the account has been deleted. Eligibility can change after this
+                response; the server checks it again when switching.
               examples:
                 - true
     examples:
